@@ -1,0 +1,88 @@
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">🛍 New arrivals every week</span>
+    <h1>Shop smarter, live <span class="accent">better</span></h1>
+    <p>Thousands of products across all categories — delivered to your door.</p>
+    <div class="hero-btns">
+      <a routerLink="/products" class="btn btn-primary px-4 py-2 fw-semibold">Browse Products</a>
+      <a routerLink="/categories" class="btn btn-outline-light px-4 py-2">View Categories</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">{{ totalProducts }}</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">{{ categories.length }}</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.5 ★</div>
+        <div class="stat-label">Avg rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="home-section">
+  <div class="section-header">
+    <h2 class="section-title">Shop by category</h2>
+    <a routerLink="/products" class="section-link">View all →</a>
+  </div>
+  <div class="categories-grid">
+    @for (cat of categories; track cat.name) {
+      <div class="cat-card" (click)="goToCategory(cat.name)">
+        <div class="cat-icon">{{ cat.icon }}</div>
+        <div class="cat-name">{{ cat.name }}</div>
+        <div class="cat-count">{{ cat.count }} items</div>
+      </div>
+    }
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- Featured Products -->
+<section class="home-section">
+  <div class="section-header">
+    <h2 class="section-title">Featured products</h2>
+    <a routerLink="/products" class="section-link">See all →</a>
+  </div>
+
+  @if (loading) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+    </div>
+  } @else {
+    <div class="products-grid">
+      @for (product of featuredProducts; track product.id) {
+        <div class="product-card">
+          <div class="product-img">
+            <img [src]="product.image" [alt]="product.title" />
+            @if (product.rating.rate >= 4.5) {
+              <span class="product-badge">TOP</span>
+            }
+          </div>
+          <div class="product-info">
+            <div class="product-cat">{{ product.category }}</div>
+            <div class="product-title">{{ product.title | slice:0:40 }}...</div>
+            <div class="product-bottom">
+              <span class="product-price">${{ product.price }}</span>
+              <span class="product-rating">★ {{ product.rating.rate }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>
+
+<!-- Promo Banner -->
+<div class="promo-banner">
+  <div>
+    <h3>10% off your first order</h3>
+    <p>Sign up and get a welcome discount on any product.</p>
+  </div>
+  <a routerLink="/register" class="btn btn-primary px-4 py-2 fw-semibold">Register now</a>
+</div>

@@ -1,0 +1,9 @@
+<div class="container py-5">
+  <div class="row">
+    @for(product of products(); track product.id){
+      <div class="col-md-3 mt-2" routerLink=3>
+      <app-product-card></app-product-card>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<!-- <footer class=" text-center text-lg-start">
+  <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+    © 2026 Copyright:
+    
+  </div>
+</footer> -->
+
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <div class="footer-logo">E-<span>Shop</span></div>
+      <p>Your one-stop destination for electronics, fashion, jewelry, and more — powered by quality and trust.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook">𝕗</a>
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="Instagram">📷</a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <div class="d-flex gap-2 my-4">
+  <div class="d-flex gap-2 my-4">
+  <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">All Products</a>
+  <a routerLink="/products" [queryParams]="{category: 'electronics'}" routerLinkActive="active">Electronics</a>
+  <a routerLink="/products" [queryParams]="{category: 'jewelery'}" routerLinkActive="active">Jewelry</a>
+  <a routerLink="/products" [queryParams]="{category: 'men\'s clothing'}" routerLinkActive="active">Men's</a>
+  <a routerLink="/products" [queryParams]="{category: 'women\'s clothing'}" routerLinkActive="active">Women's</a>
+</div>
+</div>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a routerLink="/login">Login</a>
+        <a routerLink="/register">Register</a>
+        <a routerLink="/cart">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a routerLink="/about">About us</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of service</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {{ currentYear }} E-Shop. All rights reserved.</span>
+    <span>Built with ❤ using Angular & FakeStore API</span>
+  </div>
+</footer>

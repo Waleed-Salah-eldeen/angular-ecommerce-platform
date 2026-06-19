@@ -1,0 +1,112 @@
+.navbar {
+  background: rgba(26, 32, 44, 0.92);;
+  padding: 18px 0;
+  transition: background 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar.scrolled {
+  background: rgba(26, 32, 44, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+:host-context(.hero-visible) .navbar:not(.scrolled) {
+  background: rgba(26, 32, 44, 0.5);
+}
+
+.navbar-brand {
+  font-size: 22px;
+  font-weight: 800;
+  color: white !important;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+.brand-accent { color: #63b3ed; }
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 14px !important;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+  position: relative;
+}
+.nav-link:hover {
+  color: white !important;
+  background: rgba(255, 255, 255, 0.08);
+}
+.nav-link.active {
+  color: white !important;
+  font-weight: 600;
+}
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 50%;
+  transform: translateX(-50%);
+  width: 16px; height: 2px;
+  background: #63b3ed;
+  border-radius: 2px;
+}
+
+
+.nav-link:has(.cart-badge) { position: relative; font-size: 18px; padding: 6px 10px !important; }
+.cart-badge {
+  position: absolute;
+  top: 2px; right: 2px;
+  background: #e53e3e;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+
+.btn-register {
+  background: #3182ce;
+  color: white !important;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-register:hover { background: #2b6cb0; }
+
+
+.navbar-toggler {
+  border: none;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+}
+.navbar-toggler:focus { box-shadow: none; }
+.toggler-icon {
+  display: block;
+  width: 22px; height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+@media (max-width: 991px) {
+  .navbar.scrolled, .navbar {
+    background: rgba(26, 32, 44, 0.97) !important;
+  }
+  .navbar-collapse {
+    padding: 16px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 12px;
+  }
+  .nav-link.active::after { display: none; }
+}

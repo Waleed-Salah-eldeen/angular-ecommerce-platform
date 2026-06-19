@@ -1,0 +1,151 @@
+.hero {
+  background: linear-gradient(135deg, #1a202c 0%, #2d3748 60%, #1a365d 100%);
+  color: white;
+  padding: 80px 2rem 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(66, 153, 225, 0.12);
+}
+.hero-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(66, 153, 225, 0.2);
+  border: 1px solid rgba(66, 153, 225, 0.4);
+  color: #90cdf4;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.hero h1 .accent { color: #63b3ed; }
+.hero p {
+  font-size: 16px;
+  color: #a0aec0;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 480px;
+}
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.stat-num { font-size: 22px; font-weight: 700; color: #63b3ed; }
+.stat-label { font-size: 12px; color: #718096; margin-top: 2px; }
+
+
+.home-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 2rem;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.section-title { font-size: 20px; font-weight: 700; color: #1a202c; }
+.section-link { font-size: 13px; color: #3182ce; font-weight: 500; text-decoration: none; }
+.section-divider { border-color: #e2e8f0; margin: 0 2rem; }
+
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+}
+.cat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px 12px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.cat-card:hover { border-color: #3182ce; transform: translateY(-3px); }
+.cat-icon { font-size: 32px; margin-bottom: 10px; }
+.cat-name {
+  font-size: 11px; font-weight: 600;
+  color: #4a5568; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.cat-count { font-size: 11px; color: #a0aec0; margin-top: 4px; }
+
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+.product-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.product-img {
+  background: #f7fafc;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 16px;
+}
+.product-img img { max-height: 140px; max-width: 100%; object-fit: contain; }
+.product-badge {
+  position: absolute; top: 10px; left: 10px;
+  background: #fed7d7; color: #c53030;
+  font-size: 10px; font-weight: 700;
+  padding: 3px 8px; border-radius: 4px;
+}
+.product-info { padding: 14px; }
+.product-cat { font-size: 10px; color: #a0aec0; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.product-title { font-size: 13px; font-weight: 600; color: #2d3748; margin-bottom: 10px; line-height: 1.4; }
+.product-bottom { display: flex; justify-content: space-between; align-items: center; }
+.product-price { font-size: 16px; font-weight: 700; color: #3182ce; }
+.product-rating { font-size: 12px; color: #f6ad55; font-weight: 500; }
+
+
+.promo-banner {
+  max-width: 1100px;
+  margin: 0 auto 48px;
+  padding: 0 2rem;
+  background: linear-gradient(135deg, #1a365d, #2a4365);
+  border-radius: 16px;
+  padding: 36px 40px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.promo-banner h3 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.promo-banner p { font-size: 14px; color: #90cdf4; margin: 0; }
