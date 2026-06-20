@@ -58,38 +58,50 @@ Here is a look at the application interface:
 
 ---
 
-## 📁 Project Structure
+## 📂 Project Structure
 
-```
+```text
 src/
 └── app/
-    ├── Layouts/
-    │   ├── websiteLayout/
-    │   │   ├── layout/                # Main site layout (navbar + footer + router-outlet)
-    │   │   └── website-routes.ts      # Public site routes
-    │   └── adminLayout/
-    │       ├── admin-layout/          # Admin layout shell
-    │       └── admin-routs.ts         # Admin dashboard routes
+    ├── Core/                          # Singleton services, guards, and global interceptors
+    │   ├── gurds\interceptors/        # Global security guards and HTTP interceptors
+    │   ├── services/                  # Core application-wide services
+    │   └── env.ts                     # Environment configurations
     │
-    ├── Features/
-    │   ├── home/                      # Home page
-    │   ├── categories/                # Categories overview page
-    │   ├── product-list/              # Product listing + nested routes
-    │   ├── product-details/           # Single product page
-    │   ├── about/                     # About page
-    │   ├── Auth/
-    │   │   ├── login/
-    │   │   └── register/
-    │   ├── dashboard-home/            # Admin dashboard home
-    │   ├── dashboard-product-list/    # Admin product management
-    │   └── not-found/                 # 404 page
+    ├── Features/                      # Standalone feature modules (Page components)
+    │   ├── about/                     # About Us page
+    │   ├── Auth/                      # Authentication (Login & Register)
+    │   ├── dashboard-home/            # Admin dashboard home/analytics page
+    │   ├── dashboard-product-list/    # Admin inventory & product management
+    │   ├── home/                      # Client-facing store main page
+    │   ├── not-found/                 # Custom 404 Error page
+    │   ├── product-categories/        # Product category catalog browsing
+    │   ├── product-details/           # Single product detail view
+    │   └── product-list/              # All products listing with dynamic filtering
     │
-    ├── app.routes.ts                  # Root routes
-    ├── app.config.ts                  # App-wide providers (HttpClient, Router)
-    └── app.component.ts               # Root standalone component
-```
+    ├── Layouts/                       # Layout shells with nested routing routing
+    │   ├── adminLayout/               # Admin Dashboard Back-office Layout
+    │   │   ├── admin-layout/          # Admin main wrapper component
+    │   │   ├── sidebar/               # Admin navigation sidebar
+    │   │   └── admin-routs.ts         # Nested admin sub-routes
+    │   │
+    │   └── websiteLayout/             # Public Storefront Layout
+    │       ├── footer/                # Client site global footer
+    │       ├── layout/                # Client site main wrapper component
+    │       ├── navbar/                # Sticky modern e-commerce header navigation
+    │       └── website-routes.ts      # Nested public storefront sub-routes
+    │
+    ├── Shared/                        # Reusable components, pipes, directives, and models
+    │   ├── Components/                # UI presentation components (Product Card, Spinners)
+    │   ├── Directives/                # Custom structural or attribute directives
+    │   ├── Models/                    # TypeScript interfaces/types (Product, User, Cart)
+    │   └── Pipes/                     # Custom data formatting pipes (Currency, Text truncation)
+    │
+    ├── app.config.ts                  # Application global configuration & routing providers
+    ├── app.css                        # Application global styles
+    ├── app.html                       # Core root layout template
+    └── app.routes.ts                  # Root application router outlet definitions
 
----
 
 ## 🚀 Getting Started
 
