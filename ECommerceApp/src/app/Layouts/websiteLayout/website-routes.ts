@@ -4,7 +4,7 @@ import { Home } from '../../Features/home/home';
 export  const  WEBSITE_ROUTES: Routes = [
     
     {
-        path: "", redirectTo: "home", pathMatch: 'full',
+        path: "", redirectTo:"home", pathMatch:"full"
     },
     {
        path: "home", component: Home, title: "home" 
