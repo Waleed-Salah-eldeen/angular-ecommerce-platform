@@ -9,8 +9,15 @@ import { Observable } from 'rxjs';
 export class ProductServiceTs {
 
   constructor(private readonly httpClient: HttpClient) { }
+
   getAll(): Observable<IProduct[]>{
     return this.httpClient.get<IProduct[]>('https://fakestoreapi.com/products')
   }
+
+  getById(id: number): Observable<IProduct>{
+    return this.httpClient.get<IProduct>(`https://fakestoreapi.com/products/${id}`)
+  }
+
+
 
 }

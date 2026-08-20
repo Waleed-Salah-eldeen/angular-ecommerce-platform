@@ -17,7 +17,14 @@ export  const  WEBSITE_ROUTES: Routes = [
     {
         path: "products",
         loadComponent: () => import("../../Features/product-list/product-list").then(c => c.ProductList),
-        loadChildren: () => import("../../Features/product-list/products-routes").then(c => c.PRODUCTS_ROUTES)
+        title: "Products"
+    },
+    {
+        path: "products/:id",
+        loadComponent: () =>
+            import("../../Features/product-details/product-details")
+                .then(c => c.ProductDetails),
+        title: "Product details"
     },
     {
         path: "categories",

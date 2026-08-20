@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ProductServiceTs } from '../../Core/services/product-service.ts';
+import { ProductServiceTs } from '../../Core/services/product-service';
 import { IProduct } from '../../Shared/Models/IProduct.js';
 import { Router, RouterLink } from '@angular/router';
 import { SlicePipe } from '@angular/common';

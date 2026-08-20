@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { ProductServiceTs } from '../../Core/services/product-service.ts';
+import { ProductServiceTs } from '../../Core/services/product-service';
 import { NgClass } from '@angular/common';
 
 @Component({
