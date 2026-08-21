@@ -14,13 +14,12 @@ export class ProductDetails {
   
   private activatedRoute = inject(ActivatedRoute);
   private productService = inject(ProductServiceTs);
-  private productId = signal<number>(0);
   constructor() {
     console.log('🚀 Component Created Successfully!');
     this.activatedRoute.params.subscribe((params) => {
-      this.productId.set(+params['id']);
-      console.log(this.productId());
-       this.productService.getById(this.productId()).subscribe({
+      const productId = (+params['id'])
+      console.log(productId);
+       this.productService.getById(productId).subscribe({
       next: (data) => { this.productDetails.set(data); console.log(data)},
       error: (err) => console.log(err)
     });

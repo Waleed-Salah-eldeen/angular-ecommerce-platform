@@ -4,6 +4,7 @@ import { NotFound } from './Features/not-found/not-found';
 import { AdminLayout } from './Layouts/adminLayout/admin-layout/admin-layout';
 import { Register } from './Features/Auth/register/register';
 import { Login } from './Features/Auth/login/login';
+import { visitorGuard } from './Core/guards/visitor-guard';
 
 export const routes: Routes = [
     {
@@ -19,7 +20,7 @@ export const routes: Routes = [
     },
     
     { path: "register", component: Register, title: "Register" },
-    { path: "login", component: Login, title: "Login" },
-    { path: "**", component: NotFound, title: "404 Not found" }
+    { path: "login", component: Login, title: "Login", canActivate:[visitorGuard] },
+    { path: "**", component: NotFound, title: "404 Not found", canActivate:[visitorGuard]}
     
 ];

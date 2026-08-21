@@ -110,3 +110,106 @@
   }
   .nav-link.active::after { display: none; }
 }
+
+/* ── Cart ─────────────────────────────────────── */
+.cart-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.75) !important;
+  padding: 6px 10px !important;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+}
+.cart-link:hover {
+  color: white !important;
+  background: rgba(255, 255, 255, 0.08);
+}
+.cart-badge {
+  position: absolute;
+  top: 2px; right: 2px;
+  background: #e53e3e;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── User pill ────────────────────────────────── */
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 40px;
+  padding: 5px 14px 5px 6px;
+}
+.user-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: #3182ce;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.user-greeting {
+  font-size: 10px;
+  color: #718096;
+}
+.user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Logout button ────────────────────────────── */
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(229, 62, 62, 0.12);
+  border: 1px solid rgba(229, 62, 62, 0.3);
+  color: #fc8181;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+.btn-logout:hover {
+  background: rgba(229, 62, 62, 0.25);
+  border-color: rgba(229, 62, 62, 0.6);
+  color: #feb2b2;
+}
+
+/* ── Mobile fixes ─────────────────────────────── */
+@media (max-width: 991px) {
+  .user-pill {
+    border-radius: 12px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .btn-logout {
+    width: fit-content;
+  }
+}
